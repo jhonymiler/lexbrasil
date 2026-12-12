@@ -403,3 +403,8 @@ Limitações:
 - O `seo.mjs` não é idempotente: rodá-lo duas vezes sobre o mesmo `dist` duplica as tags do `index.html`. O `npm run build` sempre parte de um `dist` novo.
 - `a_valid_proof_of_another_statement_is_rejected` falhou uma vez com a máquina carregada e passa isolado. A causa não foi encontrada.
 - O código ainda não tem licença definida.
+
+## 2026-12-11 — Publicação: repositório público e Vercel
+
+- Repositório público `jhonymiler/lexbrasil`, com commits no e-mail noreply do GitHub. Ficam fora pelo `.gitignore`: `.env`, `storage/app` (o banco federal de 460 MB e o binário do coletor de 100 MB), `target`, `node_modules` e `dist`. Uma busca por padrões de chave e de e-mail pessoal nos arquivos versionados e em `frontend/public/data` não achou nada.
+- Vercel: projeto `lexbrasil` com diretório raiz `frontend`, Node 22.x e deploy pela integração com o GitHub. O deploy pela CLI não serve, porque no plano Hobby o upload tem limite de 100 MB e só `public/data` tem 516 MB. O build é o de `frontend/vercel.json`: `npm ci` e `npm run build`, que roda check-data, tsc, vite e seo.mjs.
