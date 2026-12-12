@@ -5,6 +5,8 @@
 **Legislação federal brasileira vigente, artigo por artigo, com fonte oficial, histórico de redações e busca.**<br>
 **E um observatório de possíveis divergências entre normas, sempre com método e limitações à vista.**
 
+### [Acessar o site: lexbrasil-six.vercel.app →](https://lexbrasil-six.vercel.app)
+
 [![Site](https://img.shields.io/badge/site-lexbrasil--six.vercel.app-344ba7)](https://lexbrasil-six.vercel.app)
 [![Testes](https://github.com/jhonymiler/lexbrasil/actions/workflows/test.yml/badge.svg)](https://github.com/jhonymiler/lexbrasil/actions/workflows/test.yml)
 ![Rust](https://img.shields.io/badge/Rust-1.100.1-171e32)
@@ -18,7 +20,7 @@
 
 </div>
 
-![Painel de auditoria do LexBrasil: indicadores do acervo, grafo das normas e das alterações entre elas, e uma possível divergência entre os artigos 102 e 105 da Constituição](docs/images/painel.png)
+[![Painel de auditoria do LexBrasil: indicadores do acervo, grafo das normas e das alterações entre elas, e uma possível divergência entre os artigos 102 e 105 da Constituição](docs/images/painel.png)](https://lexbrasil-six.vercel.app/#/overview)
 
 > [!IMPORTANT]
 > O LexBrasil não é parecer jurídico. As possíveis divergências publicadas **ainda não foram revisadas por pessoa**: cada uma aparece marcada como “Não revisado”, com o método que a encontrou e as suas limitações. Nenhuma delas é conclusão de conflito, ilegalidade ou inconstitucionalidade.
