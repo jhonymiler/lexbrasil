@@ -1,0 +1,54 @@
+{
+  "warning": "Inventário sintético: nenhum documento corresponde a legislação real.",
+  "source": {
+    "id": "fixture_synthetic",
+    "authority": "LexBrasil — fixtures sintéticos",
+    "jurisdiction": "synthetic",
+    "base_url": "fixture://synthetic/",
+    "adapter_version": "fixture-html-1"
+  },
+  "documents": [
+    {
+      "canonical_key": "synthetic:norma:1",
+      "type": "norma_sintetica",
+      "number": "1",
+      "title": "Norma Sintética nº 1, de 2 de janeiro de 2020",
+      "authority": "Autoridade Sintética",
+      "jurisdiction": "synthetic",
+      "publication_date": "2020-01-02",
+      "validity": {
+        "start": "2020-01-02",
+        "end": "open"
+      },
+      "file": "html/norma-sintetica-1.html"
+    },
+    {
+      "canonical_key": "synthetic:norma:2",
+      "type": "norma_sintetica",
+      "number": "2",
+      "title": "Norma Sintética nº 2, de 1º de janeiro de 2021",
+      "authority": "Autoridade Sintética",
+      "jurisdiction": "synthetic",
+      "publication_date": "2021-01-01",
+      "validity": {
+        "start": "2021-01-01",
+        "end": "open"
+      },
+      "file": "html/norma-sintetica-2.html"
+    },
+    {
+      "canonical_key": "synthetic:norma:9",
+      "type": "norma_sintetica",
+      "number": "9",
+      "title": "Norma Sintética nº 9 (arquivo ausente de propósito)",
+      "authority": "Autoridade Sintética",
+      "jurisdiction": "synthetic",
+      "publication_date": null,
+      "validity": {
+        "start": "unknown",
+        "end": "unknown"
+      },
+      "file": "html/ausente.html"
+    }
+  ]
+}

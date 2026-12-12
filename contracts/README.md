@@ -1,0 +1,5 @@
+# Contratos de dados
+
+`manifest.schema.json` é o schema da publicação. Na v2 (ADR-008), o manifesto não lista os arquivos: aponta, com hash, para o inventário `snapshots/{id}/assets.json` (`$defs/asset_index`), para que o primeiro carregamento do site não cresça com o corpus. O validador deve complementar JSON Schema com regras cruzadas: completed <= total conhecido, caminho sob snapshot_id, unicidade de assets, existência, hash/tamanho, toolchain de produção e separação de demo. `examples.json` contém somente exemplos conceituais de IR e achado; não é snapshot publicável e não possui hashes ou provas executadas. T01 deve materializar schemas completos de IR e dossiê usando as specs 02–04 e gerar tipos Rust/TypeScript ou testes de compatibilidade.
+
+`ir.schema.json` espelha `lexbrasil_domain::ir::Rule`, e `finding.schema.json` descreve o dossiê exportado. `frontend/scripts/check-data.mjs` aplica os três schemas e as regras cruzadas a cada snapshot antes do build, e `frontend/tests/check-data.test.ts` cobre os casos de recusa.

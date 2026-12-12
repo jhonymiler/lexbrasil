@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LexBrasil formal rule (IR) v1.0.0",
+  "description": "Espelha lexbrasil_domain::ir::Rule. Regras semânticas (identificadores na ontologia, span igual ao texto, consequence só em constitutive) são verificadas em Rust.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ir_version", "rule_id", "provision_version_id", "source_span", "modality", "actor", "action", "object", "jurisdiction", "conditions", "interpretation"],
+  "properties": {
+    "ir_version": {"const": "1.0.0"},
+    "rule_id": {"$ref": "#/$defs/identifier"},
+    "provision_version_id": {"type": "string", "minLength": 1},
+    "source_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "start", "end"],
+      "properties": {"text": {"type": "string", "minLength": 1}, "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0}}
+    },
+    "modality": {"enum": ["obligation", "prohibition", "weak_permission", "strong_permission", "constitutive", "unsupported"]},
+    "actor": {"$ref": "#/$defs/identifier"},
+    "action": {"$ref": "#/$defs/identifier"},
+    "object": {"$ref": "#/$defs/identifier"},
+    "addressee": {"type": ["string", "null"]},
+    "jurisdiction": {"$ref": "#/$defs/identifier"},
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {"start": {"$ref": "#/$defs/bound"}, "end": {"$ref": "#/$defs/bound"}}
+    },
+    "conditions": {"$ref": "#/$defs/expr"},
+    "exceptions": {"type": "array", "items": {"$ref": "#/$defs/expr"}},
+    "consequence": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/expr"}]},
+    "references": {"type": "array", "items": {"type": "string"}},
+    "interpretation": {"type": "string", "minLength": 1},
+    "alternatives": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": ["string", "null"]}
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[a-z](?:[a-z0-9]|_(?!_))*(?<!_)$", "maxLength": 64},
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "bound": {"anyOf": [{"$ref": "#/$defs/date"}, {"enum": ["open", "unknown"]}]},
+    "term": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["var"], "properties": {"var": {"$ref": "#/$defs/identifier"}}},
+        {"type": "object", "additionalProperties": false, "required": ["int"], "properties": {"int": {"type": "integer"}}},
+        {"type": "object", "additionalProperties": false, "required": ["date"], "properties": {"date": {"$ref": "#/$defs/date"}}},
+        {"type": "object", "additionalProperties": false, "required": ["money"], "properties": {"money": {"type": "object", "additionalProperties": false, "required": ["amount", "currency"], "properties": {"amount": {"type": "integer"}, "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}}}}}
+      ]
+    },
+    "expr": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["op"], "properties": {"op": {"enum": ["true", "false"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "id"], "properties": {"op": {"const": "atom"}, "id": {"$ref": "#/$defs/identifier"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "arg"], "properties": {"op": {"const": "not"}, "arg": {"$ref": "#/$defs/expr"}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "args"], "properties": {"op": {"enum": ["and", "or"]}, "args": {"type": "array", "items": {"$ref": "#/$defs/expr"}}}},
+        {"type": "object", "additionalProperties": false, "required": ["op", "lhs", "rhs"], "properties": {"op": {"enum": ["eq", "lt", "lte", "gt", "gte"]}, "lhs": {"$ref": "#/$defs/term"}, "rhs": {"$ref": "#/$defs/term"}}}
+      ]
+    }
+  }
+}

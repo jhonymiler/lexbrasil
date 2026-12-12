@@ -1,0 +1,53 @@
+[workspace]
+members = [".", "crates/domain", "crates/ingest", "crates/analysis", "crates/export"]
+resolver = "3"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+[workspace.dependencies]
+lexbrasil-domain = { path = "crates/domain" }
+lexbrasil-ingest = { path = "crates/ingest" }
+lexbrasil-analysis = { path = "crates/analysis" }
+lexbrasil-export = { path = "crates/export" }
+encoding_rs = "0.8.44"
+regex = "1.13.2"
+scraper = "0.29.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+
+[package]
+name = "lexbrasil"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# Keep `app` as the library name when renaming the package.
+[lib]
+name = "app"
+
+[dependencies]
+# Inertia is optional in server mode (docs/decisions/ADR-001); the public site is the static SPA in frontend/.
+laravel-rust = { version = "=0.3.0", default-features = false, features = ["minijinja", "database-sqlite"] }
+lexbrasil-domain.workspace = true
+lexbrasil-ingest.workspace = true
+lexbrasil-analysis.workspace = true
+lexbrasil-export.workspace = true
+mimalloc = "0.1"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { version = "1", features = ["fs", "io-util", "macros", "time"] }
+tracing = "0.1"
+
+# Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

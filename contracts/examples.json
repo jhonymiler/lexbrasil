@@ -1,0 +1,72 @@
+{
+  "mode": "demo",
+  "warning": "Exemplo sintético, não corresponde a legislação brasileira e não foi executado.",
+  "rules": [
+    {
+      "ir_version": "1.0.0",
+      "rule_id": "synthetic_a",
+      "provision_version_id": "fixture_a_v1",
+      "source_span": {
+        "text": "Se X e não houver exceção, divulgar.",
+        "start": 0,
+        "end": 36
+      },
+      "modality": "obligation",
+      "actor": "company",
+      "action": "disclose",
+      "object": "data",
+      "jurisdiction": "synthetic",
+      "conditions": {
+        "op": "atom",
+        "id": "belongs_x"
+      },
+      "exceptions": [
+        {
+          "op": "atom",
+          "id": "exception"
+        }
+      ],
+      "interpretation": "Exemplo didático"
+    },
+    {
+      "ir_version": "1.0.0",
+      "rule_id": "synthetic_b",
+      "provision_version_id": "fixture_b_v1",
+      "source_span": {
+        "text": "Se Y, não divulgar.",
+        "start": 0,
+        "end": 19
+      },
+      "modality": "prohibition",
+      "actor": "company",
+      "action": "disclose",
+      "object": "data",
+      "jurisdiction": "synthetic",
+      "conditions": {
+        "op": "atom",
+        "id": "belongs_y"
+      },
+      "exceptions": [],
+      "interpretation": "Exemplo didático"
+    }
+  ],
+  "finding": {
+    "id": "demo_c001",
+    "type": "direct",
+    "rule_ids": [
+      "synthetic_a",
+      "synthetic_b"
+    ],
+    "scenario": {
+      "belongs_x": true,
+      "belongs_y": true,
+      "exception": false
+    },
+    "logical_status": "candidate",
+    "semantic_status": "draft",
+    "legal_status": "not_assessed",
+    "publication": "private",
+    "proof": null,
+    "expected_test_result": "UNSAT sob o cenário sintético; não executado"
+  }
+}

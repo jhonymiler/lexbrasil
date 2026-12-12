@@ -1,0 +1,2 @@
+# Source this file: puts the pinned toolchains on PATH (Rust via rustup, Lean via elan, Z3 4.16.0).
+export PATH="$HOME/.cargo/bin:$HOME/.elan/bin:${Z3_HOME:-$HOME/.local/opt/z3-4.16.0}/bin:$PATH"

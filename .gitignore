@@ -1,0 +1,29 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+/.cargo/config.local.toml
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.vite
+/.vscode
+/.zed
+/bootstrap/ssr
+/node_modules
+/public/build
+/public/hot
+/storage/framework/sessions/
+/target
+Thumbs.db
+
+# LexBrasil: banco, capturas brutas, evidências e provas locais ficam fora do Git (docs/specs/06).
+/frontend/node_modules
+/frontend/dist
+/frontend/test-results
+/frontend/playwright-report
+/frontend/.vitest
+# Material de origem do template, fora do repositório público.
+/LexBrasil-portal.zip

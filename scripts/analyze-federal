@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Passo 1 do cruzamento (ADR-005; spec 03, Descoberta): pares candidatos tipados, sem LLM, no banco federal.
+# Os pares ficam como achados privados. Argumentos repassados (ex.: --min-score 0.6 --per-type 100).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env
+export DATABASE_URL="${LEXBRASIL_FEDERAL_DB:-sqlite://storage/app/lexbrasil-federal.sqlite?mode=rwc}"
+cargo run --quiet -- migrate --force
+exec cargo run --quiet -- lexbrasil:analyze --scope federal "$@"

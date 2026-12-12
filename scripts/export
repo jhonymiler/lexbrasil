@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Wrapper estável do projeto para `lexbrasil:export`; argumentos repassados ao comando.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env
+exec cargo run --quiet -- lexbrasil:export "$@"

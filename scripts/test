@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Suíte completa: Rust (fmt, clippy, testes com Z3/Lean reais), contratos e frontend nos dois base paths.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env
+
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+
+cd frontend
+npm run check:data -- demo/data
+npm run typecheck
+npm test
+for base in / /lexbrasil/; do
+  BASE_PATH="$base" npm run build:demo
+  BASE_PATH="$base" npm run e2e
+done

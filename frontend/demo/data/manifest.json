@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0.0",
+  "snapshot_id": "demo-e7c76e16bbe239a1",
+  "mode": "demo",
+  "as_of": "2026-12-09",
+  "generated_at": "2026-12-11T23:46:53.056977945Z",
+  "scope": "Demonstração com fixtures sintéticos — não é legislação brasileira",
+  "coverage": [
+    {
+      "stage": "collection",
+      "completed": 2,
+      "total": 3,
+      "unit": "documentos do inventário"
+    },
+    {
+      "stage": "formalization",
+      "completed": 6,
+      "total": 16,
+      "unit": "dispositivos vigentes extraídos"
+    },
+    {
+      "stage": "analysis",
+      "completed": 5,
+      "total": 8,
+      "unit": "candidatos com resultado determinado"
+    },
+    {
+      "stage": "review",
+      "completed": 0,
+      "total": 8,
+      "unit": "achados com revisão semântica"
+    }
+  ],
+  "tool_versions": {
+    "ir": "1.0.0",
+    "laravel-rust": "0.3.0",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lexbrasil": "0.1.0",
+    "ontology": "synthetic-2026.12.0"
+  },
+  "asset_index": {
+    "path": "snapshots/demo-e7c76e16bbe239a1/assets.json",
+    "sha256": "b6e91a125786fe0c5ee632faceea77785aeeb17504501c29596f8803470e0a1f",
+    "bytes": 95358,
+    "media_type": "application/json"
+  },
+  "asset_count": 531
+}

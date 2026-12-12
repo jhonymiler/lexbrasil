@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Coleta federal real (inventário do Senado + normas.leg.br) num banco próprio, separado dos fixtures sintéticos.
+# Argumentos repassados a `lexbrasil:collect --scope federal` (ex.: --types CON,ADCT --limit 10).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env
+export DATABASE_URL="${LEXBRASIL_FEDERAL_DB:-sqlite://storage/app/lexbrasil-federal.sqlite?mode=rwc}"
+cargo run --quiet -- migrate --force
+exec cargo run --quiet -- lexbrasil:collect --scope federal "$@"

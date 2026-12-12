@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Build estático. Uso: scripts/build-site [--demo] [--base /lexbrasil/]
+# Produção exige snapshot production aprovado em frontend/public/data (Q14).
+set -euo pipefail
+cd "$(dirname "$0")/../frontend"
+script=build base=/
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --demo) script=build:demo ;;
+    --base) base="$2"; shift ;;
+    *) echo "build-site: argumento desconhecido $1" >&2; exit 2 ;;
+  esac
+  shift
+done
+BASE_PATH="$base" npm run "$script"

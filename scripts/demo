@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Pipeline completo sobre os fixtures sintéticos e export do snapshot demo (frontend/demo/data).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env
+cargo run --quiet -- migrate --force
+scripts/collect --scope fixture
+scripts/formalize
+scripts/analyze
+scripts/analyze --scope fixture-candidates
+scripts/verify
+scripts/export --mode demo --as-of "${AS_OF:-2026-12-09}" --prune "$@"

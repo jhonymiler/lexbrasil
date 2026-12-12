@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Prepara o ambiente local: confere toolchains fixadas, .env, banco SQLite e dependências do frontend.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env
+
+fail() { echo "bootstrap: $*" >&2; exit 1; }
+check() { # nome, versão esperada, comando
+  local found
+  found="$("${@:3}" 2>&1 | head -1)" || fail "$1 ausente (esperado $2)"
+  [[ "$found" == *"$2"* ]] || fail "$1: esperado $2, encontrado: $found"
+  echo "$1: $found"
+}
+
+check rustc 1.100.1 rustc --version
+check z3 4.16.0 z3 --version
+(cd proofs && check lean 4.36.0 lean --version)
+check node "v$(cat .nvmrc)" node --version
+
+[[ -f .env ]] || { cp .env.example .env; cargo run --quiet -- key:generate; }
+mkdir -p storage/app
+cargo run --quiet -- migrate
+cargo run --quiet -- lexbrasil:doctor
+(cd frontend && npm ci)

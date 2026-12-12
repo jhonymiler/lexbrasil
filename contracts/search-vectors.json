@@ -1,0 +1,105 @@
+[
+ {
+  "text": "Art. 5º Todos são iguais perante a lei, sem distinção de qualquer natureza",
+  "tokens": [
+   "art",
+   "5",
+   "todos",
+   "iguais",
+   "perante",
+   "lei",
+   "distincao",
+   "qualquer",
+   "natureza"
+  ],
+  "buckets": [
+   394,
+   208,
+   266,
+   259,
+   112,
+   377,
+   451,
+   231,
+   419
+  ]
+ },
+ {
+  "text": "Lei nº 8.078, de 11 de setembro de 1990 — Código de Defesa do Consumidor",
+  "tokens": [
+   "lei",
+   "8078",
+   "11",
+   "setembro",
+   "1990",
+   "codigo",
+   "defesa",
+   "consumidor"
+  ],
+  "buckets": [
+   377,
+   90,
+   471,
+   22,
+   486,
+   78,
+   363,
+   130
+  ]
+ },
+ {
+  "text": "AÇÃO, Ação e ação; INFORMAÇÃO pública à União",
+  "tokens": [
+   "acao",
+   "acao",
+   "acao",
+   "informacao",
+   "publica",
+   "uniao"
+  ],
+  "buckets": [
+   385,
+   385,
+   385,
+   380,
+   307,
+   437
+  ]
+ },
+ {
+  "text": "§ 1º-A. O Município poderá, até 31.12.2026, instituir contribuição",
+  "tokens": [
+   "1",
+   "municipio",
+   "podera",
+   "31122026",
+   "instituir",
+   "contribuicao"
+  ],
+  "buckets": [
+   284,
+   406,
+   398,
+   36,
+   396,
+   33
+  ]
+ },
+ {
+  "text": "XLVI-A – a lei regulará a individualização da pena",
+  "tokens": [
+   "xlvi",
+   "lei",
+   "regulara",
+   "individualizacao",
+   "pena"
+  ],
+  "buckets": [
+   132,
+   377,
+   194,
+   65,
+   323
+  ]
+ }
+]

@@ -1,0 +1,61 @@
+{
+  "ontology_version": "synthetic-2026.12.0",
+  "synthetic": true,
+  "facts": [
+    {
+      "id": "belongs_x",
+      "type": "bool",
+      "label": "empresa pertence ao grupo X"
+    },
+    {
+      "id": "belongs_y",
+      "type": "bool",
+      "label": "empresa pertence ao grupo Y"
+    },
+    {
+      "id": "belongs_z",
+      "type": "bool",
+      "label": "empresa pertence ao grupo Z"
+    },
+    {
+      "id": "belongs_w",
+      "type": "bool",
+      "label": "empresa pertence ao grupo W"
+    },
+    {
+      "id": "belongs_v",
+      "type": "bool",
+      "label": "empresa pertence ao grupo V"
+    },
+    {
+      "id": "exception",
+      "type": "bool",
+      "label": "há exceção (art. 1º, parágrafo único, da Norma Sintética nº 1)"
+    }
+  ],
+  "actors": [
+    {
+      "id": "company",
+      "label": "empresa",
+      "definition": "Pessoa jurídica fictícia dos exemplos sintéticos."
+    }
+  ],
+  "actions": [
+    {
+      "id": "disclose",
+      "label": "divulgar"
+    }
+  ],
+  "objects": [
+    {
+      "id": "data",
+      "label": "os dados"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "id": "synthetic",
+      "label": "jurisdição sintética (não brasileira)"
+    }
+  ]
+}

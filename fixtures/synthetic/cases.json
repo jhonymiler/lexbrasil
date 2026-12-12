@@ -1,0 +1,80 @@
+{
+  "warning": "Casos sintéticos de regressão (docs/specs/07-qualidade.md). Não são achados sobre legislação real.",
+  "cases": [
+    {
+      "id": "direct_x_y",
+      "type": "direct",
+      "description": "Q01 — obrigação (art. 1º) e proibição (art. 2º) no mesmo contexto factível.",
+      "rule_ids": [
+        "synthetic_a",
+        "synthetic_b"
+      ],
+      "scenario": {
+        "belongs_x": true,
+        "belongs_y": true,
+        "exception": false
+      },
+      "as_of": "2024-01-01"
+    },
+    {
+      "id": "exception_applies",
+      "type": "direct",
+      "description": "Q03 — a exceção do art. 1º se aplica: sem conflito no contexto.",
+      "rule_ids": [
+        "synthetic_a",
+        "synthetic_b"
+      ],
+      "scenario": {
+        "belongs_x": true,
+        "belongs_y": true,
+        "exception": true
+      },
+      "as_of": "2024-01-01"
+    },
+    {
+      "id": "infeasible_x_z",
+      "type": "direct",
+      "description": "Q04 — X e Z são mutuamente exclusivos (art. 3º): contexto impossível, não conflito.",
+      "rule_ids": [
+        "synthetic_a",
+        "synthetic_c",
+        "synthetic_d"
+      ],
+      "scenario": {
+        "belongs_x": true,
+        "belongs_z": true,
+        "exception": false
+      },
+      "as_of": "2024-01-01"
+    },
+    {
+      "id": "disjoint_validity",
+      "type": "temporal",
+      "description": "Q05 — art. 6º revogado antes da data analisada: sem conflito simultâneo.",
+      "rule_ids": [
+        "synthetic_a",
+        "synthetic_f"
+      ],
+      "scenario": {
+        "belongs_x": true,
+        "belongs_v": true,
+        "exception": false
+      },
+      "as_of": "2022-06-01"
+    },
+    {
+      "id": "weak_permission",
+      "type": "direct",
+      "description": "Q06 — permissão fraca (art. 5º) diante de proibição (art. 2º): não é conflito automático.",
+      "rule_ids": [
+        "synthetic_e",
+        "synthetic_b"
+      ],
+      "scenario": {
+        "belongs_w": true,
+        "belongs_y": true
+      },
+      "as_of": "2024-01-01"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Suíte completa (docs/specs/06): Rust fmt/clippy/testes com Z3 e Lean reais, contratos, frontend e E2E em / e /lexbrasil/.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # O sandbox usa `unshare -rn`; o Ubuntu 24.04 bloqueia namespaces de usuário sem privilégio por padrão.
+      - name: Permitir namespaces de usuário para o sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Rust (rust-toolchain.toml)
+        run: rustup toolchain install
+
+      - name: Z3 4.16.0 (wheel oficial, hash conferido; ADR-001)
+        run: |
+          pip download z3-solver==4.16.0 --no-deps --only-binary=:all: --platform manylinux_2_27_x86_64 -d "$RUNNER_TEMP/z3"
+          echo "afae2551f795670f0522cfce82132d129c408a2694adff71eb01ba0f2ece44f9  $RUNNER_TEMP/z3/z3_solver-4.16.0.0-py3-none-manylinux_2_27_x86_64.whl" | sha256sum -c
+          mkdir -p "$HOME/.local/opt/z3-4.16.0/bin"
+          unzip -j "$RUNNER_TEMP/z3/z3_solver-4.16.0.0-py3-none-manylinux_2_27_x86_64.whl" 'z3_solver-4.16.0.0.data/data/bin/z3' -d "$HOME/.local/opt/z3-4.16.0/bin"
+          chmod +x "$HOME/.local/opt/z3-4.16.0/bin/z3"
+
+      - name: Lean (elan; versão fixada em proofs/lean-toolchain)
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          cd proofs && "$HOME/.elan/bin/lean" --version
+
+      - name: Ambiente local sem segredos
+        run: |
+          cp .env.example .env
+          source scripts/env && cargo run --quiet -- key:generate
+
+      - name: Dependências do frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - run: scripts/test
+
+      # Datas de captura entram no snapshot: o id muda a cada execução; valida-se o contrato, não igualdade de bytes.
+      - name: Pipeline demo completo gera snapshot válido
+        run: |
+          rm -f storage/app/lexbrasil.sqlite
+          source scripts/env && cargo run --quiet -- migrate
+          scripts/collect --scope fixture
+          scripts/formalize
+          scripts/analyze
+          scripts/verify
+          scripts/export --mode demo --as-of 2026-12-09 --output "$RUNNER_TEMP/demo-data"
+          node frontend/scripts/check-data.mjs "$RUNNER_TEMP/demo-data" --mode demo

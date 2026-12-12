@@ -1,0 +1,15 @@
+# 02 — Formalização semântica (FR03, FR07)
+
+## IR tipada e versionada
+A formalização é sob demanda (ADR-005; spec 03, Descoberta). Viram IR só os dispositivos citados por hipóteses que o contestador manteve, e não o corpus inteiro. O LLM não gera diretamente uma prova aceita. Recebe o trecho original, contexto vizinho, referências relevantes e vocabulário autorizado. Produz JSON estrito; o parser Rust rejeita operadores e IDs desconhecidos. A IR deve ter: `ir_version`, `rule_id`, `provision_version_id`, `source_span` (texto e offsets), `modality` (obligation, prohibition, weak_permission, strong_permission, constitutive, unsupported), sujeito, ação canônica, objeto, destinatário, jurisdição, intervalo de eficácia, condições, exceções, definições/referências, interpretação e incerteza. Cada regra atômica guarda ligação ao texto; um artigo pode gerar várias regras. Não eliminar exceções para obter uma regra mais simples.
+
+AST permitida inicial: `and`, `or`, `not`, `eq`, `lt`, `lte`, `gt`, `gte`, `atom`, `true`, `false`. Tipos Bool, Enum, Int, Date (dias UTC quando aplicável), Money (inteiro em unidade mínima, moeda explícita), ActorId e ActionId. Proibir floats para cálculos tributários. Quantificação finita, conjuntos enumerados e comparações lineares; demais construções são `unsupported` até versão nova. Resolução de conceitos e sinônimos via ontologia versionada, não por similaridade automática como prova de equivalência. Guardar equivalências como hipótese com fonte e revisão.
+
+## Revisão e ambiguidade
+Estados independentes: `unparsed`, `draft`, `schema_valid`, `needs_review`, `reviewed`, `rejected`, `unsupported`. Guardar candidatos alternativos para termos vagos e leituras divergentes. Não atribuir confiança numérica como probabilidade de verdade sem calibração. Revisão identifica autor, data, evidência e escopo; revisão por IA não equivale a revisão por jurista. Sem revisor humano, resultados reais podem aparecer como hipóteses metodológicas condicionais, não como conclusão jurídica validada.
+
+## LLM e segurança
+Provider intercambiável; entradas delimitadas como dados; sem ferramentas privilegiadas, sem execução de instruções contidas na norma, sem URLs arbitrárias. Validar JSON e referências por lista autorizada; erro -> retry limitado ou fila de revisão. Registrar modelo, versão de prompt, hash do contexto, temperatura quando aplicável, tokens e custo real; cache pelo hash + versão do modelo/prompt/ontologia. Não incluir segredo ou dados pessoais desnecessários. Limite de gasto por execução com interrupção antes de ultrapassar estimativa conservadora; não prometer execução gratuita.
+
+## Aceite
+Trecho sintético de obrigação com exceção retorna regra com exceção preservada; proibição não é traduzida como fato; ambiguidade vira alternativas; operação não suportada não vira falso; prompt injection em documento não altera schema. Benchmark manual com anotações e concordância por campo e por modalidade; não publicar taxa de acerto sem conjunto e amostra.

@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0.0",
+  "snapshot_id": "prod-a6d6badc99c3a7f0",
+  "mode": "production",
+  "as_of": "2026-12-11",
+  "generated_at": "2026-12-12T00:14:51.066661107Z",
+  "scope": "Produção",
+  "coverage": [
+    {
+      "stage": "collection",
+      "completed": 33454,
+      "total": 76898,
+      "unit": "documentos do inventário"
+    },
+    {
+      "stage": "formalization",
+      "completed": 0,
+      "total": 282108,
+      "unit": "dispositivos vigentes extraídos"
+    },
+    {
+      "stage": "analysis",
+      "completed": 0,
+      "total": 350,
+      "unit": "candidatos com resultado determinado"
+    },
+    {
+      "stage": "review",
+      "completed": 0,
+      "total": 350,
+      "unit": "achados com revisão semântica"
+    }
+  ],
+  "tool_versions": {
+    "ir": "1.0.0",
+    "laravel-rust": "0.3.0",
+    "lexbrasil": "0.1.0"
+  },
+  "asset_index": {
+    "path": "snapshots/prod-a6d6badc99c3a7f0/assets.json",
+    "sha256": "687c9ffcd0791cba923ade0fd51a51f11aa4002fce0aca817e0b54c0e24f412e",
+    "bytes": 7349557,
+    "media_type": "application/json"
+  },
+  "asset_count": 36974
+}
