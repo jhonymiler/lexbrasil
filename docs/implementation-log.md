@@ -409,3 +409,8 @@ Limitações:
 - Repositório público `jhonymiler/lexbrasil`, com commits no e-mail noreply do GitHub. Ficam fora pelo `.gitignore`: `.env`, `storage/app` (o banco federal de 460 MB e o binário do coletor de 100 MB), `target`, `node_modules` e `dist`. Uma busca por padrões de chave e de e-mail pessoal nos arquivos versionados e em `frontend/public/data` não achou nada.
 - Vercel: projeto `lexbrasil` com diretório raiz `frontend`, Node 22.x e deploy pela integração com o GitHub. O deploy pela CLI não serve, porque no plano Hobby o upload tem limite de 100 MB e só `public/data` tem 516 MB. O build é o de `frontend/vercel.json`: `npm ci` e `npm run build`, que roda check-data, tsc, vite e seo.mjs.
 - Produção: https://lexbrasil-six.vercel.app. O endereço `lexbrasil.vercel.app` já pertencia a outra conta. `SITE_URL` está definido no ambiente de produção da Vercel, e o README aponta para esse endereço.
+- Estatísticas: `VITE_GA_ID=GTM-PKZV7DNH`, um contêiner do Tag Manager, definido na produção da Vercel.
+  - O `analytics.ts` passou a aceitar também `GTM-…`. Nesse caso carrega o `gtm.js` (o carregamento documentado do Tag Manager), sempre depois do aceite, e cada tela vira o evento `lexbrasil_page_view` com o caminho real.
+  - As páginas de norma ganharam `normas/estatisticas.js`, que carrega a tag só para quem já aceitou no site.
+  - Teste em `seo.test.ts`: o script gerado é executado com e sem consentimento.
+  - Checagem no navegador, com contêiner de teste: 0 pedidos antes do aceite; depois, só o `gtm.js`, mais um evento para a tela de entrada e um por tela seguinte; depois de recusar, nenhum pedido novo.

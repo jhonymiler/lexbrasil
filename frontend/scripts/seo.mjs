@@ -43,7 +43,31 @@ const describe = (norm) => {
   return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text
 }
 
-export function normPage({ norm, slug, excerpt, urn, site, base, asOf }) {
+/**
+ * Estatísticas nas páginas de norma, para quem já aceitou no site (mesma chave e mesmos carregadores de src/analytics.ts).
+ * Estas páginas não têm aviso de privacidade próprio, então quem nunca aceitou não é medido aqui.
+ */
+export function analyticsScript(id) {
+  return `(function () {
+  try { if (localStorage.getItem('lexbrasil.analytics.v1') !== 'granted') return } catch (e) { return }
+  var id = ${JSON.stringify(id)}, layer = (window.dataLayer = window.dataLayer || []), script = document.createElement('script')
+  script.async = true
+  if (id.indexOf('GTM-') === 0) {
+    layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
+    layer.push({ event: 'lexbrasil_page_view', page_title: document.title, page_location: location.href })
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id)
+  } else {
+    window.gtag = function () { layer.push(arguments) }
+    window.gtag('js', new Date())
+    window.gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false })
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id)
+  }
+  document.head.appendChild(script)
+})()
+`
+}
+
+export function normPage({ norm, slug, excerpt, urn, site, base, asOf, analytics = false }) {
   const url = site ? `${site}${base}normas/${slug}/` : null
   const reader = `${base}#/norms/${norm.id}`
   // Só a URN confirmada pela fonte (a do documento) vira link: a chave canônica pode ser palpite sem página no normas.leg.br.
@@ -80,7 +104,7 @@ ${url ? `<link rel="canonical" href="${escape(url)}">\n<meta property="og:url" c
 <meta name="theme-color" content="#171e32">
 <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <link rel="stylesheet" href="${base}normas/estilo.css">
-</head>
+${analytics ? `<script src="${base}normas/estatisticas.js" defer></script>\n` : ''}</head>
 <body>
 <main>
 <nav><a href="${base}">LexBrasil</a> › <a href="${base}#/norms">Biblioteca legislativa</a></nav>
@@ -143,6 +167,7 @@ function main() {
   const dist = resolve(process.argv[2] ?? 'dist')
   const base = process.env.BASE_PATH ?? '/'
   const site = process.env.SITE_URL?.replace(/\/+$/, '') || null
+  const tag = process.env.VITE_GA_ID?.trim() || null
   const manifest = JSON.parse(readFileSync(join(dist, 'data/manifest.json'), 'utf8'))
   if (manifest.mode !== 'production') return console.log('seo: snapshot de demonstração, nada a indexar')
   const folder = join(dist, 'data/snapshots', manifest.snapshot_id, 'norms')
@@ -152,9 +177,10 @@ function main() {
     const slug = names.get(norm.id)
     const document = JSON.parse(readFileSync(join(folder, `${norm.id}.json`), 'utf8'))
     mkdirSync(join(dist, 'normas', slug), { recursive: true })
-    writeFileSync(join(dist, 'normas', slug, 'index.html'), normPage({ norm, slug, excerpt: excerptOf(document), urn: document.norm?.urn, site, base, asOf: manifest.as_of }))
+    writeFileSync(join(dist, 'normas', slug, 'index.html'), normPage({ norm, slug, excerpt: excerptOf(document), urn: document.norm?.urn, site, base, asOf: manifest.as_of, analytics: tag !== null }))
   }
   writeFileSync(join(dist, 'normas', 'estilo.css'), CSS)
+  if (tag) writeFileSync(join(dist, 'normas', 'estatisticas.js'), analyticsScript(tag))
   writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site ? `Sitemap: ${site}${base}sitemap.xml\n` : ''}`)
   if (site) writeFileSync(join(dist, 'sitemap.xml'), sitemap([`${site}${base}`, ...index.map((norm) => `${site}${base}normas/${names.get(norm.id)}/`)], manifest.as_of))
   const html = join(dist, 'index.html')

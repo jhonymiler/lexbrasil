@@ -151,7 +151,7 @@ A Vercel publica a partir da pasta `frontend` (configuração em [`frontend/verc
 | Variável | Para quê |
 |---|---|
 | `SITE_URL` | Endereço público do site (ex.: `https://lexbrasil-six.vercel.app`). Ativa canonical, Open Graph absoluto e `sitemap.xml`. |
-| `VITE_GA_ID` | ID do Google Analytics 4 (`G-…`). Sem ele, nada do Google é carregado; com ele, o Analytics só entra depois que o visitante aceita. |
+| `VITE_GA_ID` | ID do Google Analytics 4 (`G-…`) ou de um contêiner do Tag Manager (`GTM-…`). Sem ele, nada do Google é carregado; com ele, a tag só entra depois que o visitante aceita. Com contêiner, cada tela vira o evento `lexbrasil_page_view` no `dataLayer`, com `page_location` e `page_title`. As páginas de norma carregam a tag só para quem já aceitou. |
 | `GOOGLE_SITE_VERIFICATION` | Código da meta de verificação do Google Search Console. |
 | `BASE_PATH` | Prefixo do site quando ele não fica na raiz (ex.: `/lexbrasil/` no GitHub Pages). |
 

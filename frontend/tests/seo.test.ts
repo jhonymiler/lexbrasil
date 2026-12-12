@@ -1,5 +1,6 @@
+import { runInNewContext } from 'node:vm'
 import { describe, expect, it } from 'vitest'
-import { escape, homeTags, normPage, sitemap, slugOf, slugs } from '../scripts/seo.mjs'
+import { analyticsScript, escape, homeTags, normPage, sitemap, slugOf, slugs } from '../scripts/seo.mjs'
 
 const norm = {
   id: 'nm_3ba92caf72ff5e04b44d',
@@ -37,6 +38,28 @@ describe('seo: páginas indexáveis por norma', () => {
     expect(html).not.toContain('canonical')
     expect(html).not.toContain('normas.leg.br/?urn')
     expect(html).toContain('href="/lexbrasil/#/norms/nm_3ba92caf72ff5e04b44d"')
+  })
+
+  it('loads the Google tag on norm pages only after the visitor accepted on the site', () => {
+    const run = (id: string, choice: string | null) => {
+      const appended: { src: string }[] = []
+      const page = {
+        localStorage: { getItem: () => choice },
+        document: { title: 'DEL 891', createElement: () => ({ src: '' }), head: { appendChild: (script: { src: string }) => appended.push(script) } },
+        location: { href: 'https://x.dev/normas/decreto-lei-891-1938/' },
+      } as Record<string, unknown>
+      page.window = page
+      runInNewContext(analyticsScript(id), page)
+      return { src: appended.map((script) => script.src), layer: page.dataLayer as Record<string, unknown>[] | undefined }
+    }
+    expect(run('GTM-PKZV7DNH', null)).toEqual({ src: [], layer: undefined })
+    expect(run('GTM-PKZV7DNH', 'denied').src).toEqual([])
+    const container = run('GTM-PKZV7DNH', 'granted')
+    expect(container.src).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-PKZV7DNH'])
+    expect(container.layer?.[1]).toEqual({ event: 'lexbrasil_page_view', page_title: 'DEL 891', page_location: 'https://x.dev/normas/decreto-lei-891-1938/' })
+    expect(run('G-TESTE12345', 'granted').src).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-TESTE12345'])
+    expect(normPage({ norm, slug: 's', excerpt: '', urn: null, site: null, base: '/lexbrasil/', asOf: '2026-12-11', analytics: true })).toContain('<script src="/lexbrasil/normas/estatisticas.js" defer></script>')
+    expect(normPage({ norm, slug: 's', excerpt: '', urn: null, site: null, base: '/', asOf: '2026-12-11' })).not.toContain('estatisticas.js')
   })
 
   it('builds a sitemap and home tags only from escaped values', () => {
