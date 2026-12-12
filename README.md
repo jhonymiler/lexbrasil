@@ -5,7 +5,7 @@
 **Legislação federal brasileira vigente, artigo por artigo, com fonte oficial, histórico de redações e busca.**<br>
 **E um observatório de possíveis divergências entre normas, sempre com método e limitações à vista.**
 
-[![Site](https://img.shields.io/badge/site-lexbrasil.vercel.app-344ba7)](https://lexbrasil.vercel.app)
+[![Site](https://img.shields.io/badge/site-lexbrasil--six.vercel.app-344ba7)](https://lexbrasil-six.vercel.app)
 [![Testes](https://github.com/jhonymiler/lexbrasil/actions/workflows/test.yml/badge.svg)](https://github.com/jhonymiler/lexbrasil/actions/workflows/test.yml)
 ![Rust](https://img.shields.io/badge/Rust-1.100.1-171e32)
 ![Laravel Rust](https://img.shields.io/badge/Laravel_Rust-0.3.0-171e32)
@@ -14,7 +14,7 @@
 ![Node](https://img.shields.io/badge/Node-22-171e32)
 ![Dados](https://img.shields.io/badge/dados-CC_BY_4.0-6556cf)
 
-[Abrir o site](https://lexbrasil.vercel.app) · [Como usar](#como-usar-o-site) · [Rodar localmente](#rodar-localmente) · [Como funciona](#como-funciona) · [Metodologia](https://lexbrasil.vercel.app/#/methodology)
+[Abrir o site](https://lexbrasil-six.vercel.app) · [Como usar](#como-usar-o-site) · [Rodar localmente](#rodar-localmente) · [Como funciona](#como-funciona) · [Metodologia](https://lexbrasil-six.vercel.app/#/methodology)
 
 </div>
 
@@ -67,7 +67,7 @@ Snapshot `prod-a6d6badc99c3a7f0`, referência 11/12/2026[^snapshot]:
 - [x] **Baixar os dados:** “Relatórios” exporta casos, grafo, estatísticas e o manifesto. Todo arquivo do snapshot tem hash SHA-256 no inventário.
 - [ ] **Revisar uma divergência:** ainda não há fluxo de revisão no site; está no planejamento.
 
-Cada norma também tem uma página própria e indexável, em `/normas/<tipo>-<número>-<ano>/` (por exemplo, [`/normas/decreto-lei-891-1938/`](https://lexbrasil.vercel.app/normas/decreto-lei-891-1938/)).
+Cada norma também tem uma página própria e indexável, em `/normas/<tipo>-<número>-<ano>/` (por exemplo, [`/normas/decreto-lei-891-1938/`](https://lexbrasil-six.vercel.app/normas/decreto-lei-891-1938/)).
 
 ## Como funciona
 
@@ -148,7 +148,7 @@ A Vercel publica a partir da pasta `frontend` (configuração em [`frontend/verc
 
 | Variável | Para quê |
 |---|---|
-| `SITE_URL` | Endereço público do site (ex.: `https://lexbrasil.vercel.app`). Ativa canonical, Open Graph absoluto e `sitemap.xml`. |
+| `SITE_URL` | Endereço público do site (ex.: `https://lexbrasil-six.vercel.app`). Ativa canonical, Open Graph absoluto e `sitemap.xml`. |
 | `VITE_GA_ID` | ID do Google Analytics 4 (`G-…`). Sem ele, nada do Google é carregado; com ele, o Analytics só entra depois que o visitante aceita. |
 | `GOOGLE_SITE_VERIFICATION` | Código da meta de verificação do Google Search Console. |
 | `BASE_PATH` | Prefixo do site quando ele não fica na raiz (ex.: `/lexbrasil/` no GitHub Pages). |

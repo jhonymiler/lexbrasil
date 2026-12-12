@@ -1,7 +1,7 @@
 // SEO do site estático. As telas vivem atrás de "#/", que buscadores não indexam: por isso cada norma ganha uma página
 // HTML própria em /normas/<slug>/, com título, ementa, trecho do texto vigente e dados estruturados (schema.org Legislation).
 // Também grava sitemap.xml e robots.txt e completa o index.html com canonical, Open Graph e JSON-LD.
-// Uso, depois do vite build de produção: node scripts/seo.mjs [dist]. SITE_URL (ex.: https://lexbrasil.vercel.app) dá as
+// Uso, depois do vite build de produção: node scripts/seo.mjs [dist]. SITE_URL (ex.: https://lexbrasil-six.vercel.app) dá as
 // URLs absolutas exigidas por canonical, sitemap e Open Graph; sem ela, só as páginas e o robots.txt são gerados.
 // GOOGLE_SITE_VERIFICATION (opcional) grava a meta de verificação do Google Search Console.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
